@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.5 — 2026-12-28
+
+No code change: calibrations and their accuracy are those of 0.5.4.
+
+**Fixed**
+- `paper/results/kinematics_vs_mocap.csv` and `trunk_sway_kinematics_vs_mocap.csv`: the time offset
+  between the markerless chains and motion capture was searched within ±2 s only and was wrong for all
+  I-MOVE-23 trials, 8 of 26 BioCV trials and 11 of 18 OpenCap trials. Median RMSD to motion capture with
+  the reference calibration: BioCV 5.7° (was 6.4°), I-MOVE-23 6.6° (was 11.8°), OpenCap 4.5° (was 4.4°). The
+  comparison between calibrations is unchanged: at most 0.05° apart with MeTRAbs, 0.11° with RTMPose.
+  README: 4–7° instead of 4–12°.
+- Joint-angle differences are brought into [-180°, 180°) before the RMSD. Between chains, 4 rows out of
+  3 474 change in `kinematics_rmsd_per_trial_dof.csv`, all COMFI_4509_CircularWalking (pelvis rotation).
+
+**Added**
+- `paper/results/joint_centre_positions.csv`: distance between the hip, knee and ankle centres obtained
+  with the reference calibration and with HumanCalib.
+- `paper/results/compute_time.csv`: measured time of each stage, on one BioCV and one I-MOVE-23 trial.
+
 ## 0.5.4 — 2026-10-20
 
 No code or data change.

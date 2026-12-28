@@ -7,7 +7,8 @@ Results produced with HumanCalib v0.5 on 97 walking trials from five public data
 I-MOVE-23, OpenCap, LBMC, COMFI): the 77 evaluation trials of the first submission, plus 20 trials of
 participants never opened during development (I-MOVE-23 subjects 14-25; BioCV P19, P24, P26 and P27,
 WALK_01 and WALK_02), flagged by the column `out_of_sample`. The rows of the 77 original trials are
-unchanged from release 0.5.2. All files are comma-separated, with one header line. Angles are in
+unchanged from release 0.5.2, except the corrections listed under
+[Corrections in 0.5.5](#corrections-in-055). All files are comma-separated, with one header line. Angles are in
 degrees and lengths in millimetres unless stated. Engines: HumanCalib-M (MeTRAbs) and HumanCalib-R
 (RTMPose + VideoPose3D). Table and figure numbers refer to the first submission.
 
@@ -19,7 +20,8 @@ degrees and lengths in millimetres unless stated. Engines: HumanCalib-M (MeTRAbs
 | `cameras.csv` | one line per camera (1 368): rotation after rig superposition, position after 7-DoF and 4-DoF alignment (Supplementary Fig. S4). |
 | `camera_pairs.csv` | one line per camera pair (4 782): relative rotation, baseline direction error, ratio of our baseline to the reference baseline (pooled percentages in the Results). |
 | `kinematics_rmsd_per_trial_dof.csv` | joint-angle RMSD between the Pose2Sim chain run with the reference calibration and with HumanCalib, per trial and degree of freedom (left and right pooled), for both engines (column `engine`); frame = own (each chain in its own frame, primary) or shared_with_reference (sensitivity) (Table 3, Fig. 4a, Supplementary Table S4). |
-| `kinematics_vs_mocap.csv` | BioCV, I-MOVE-23 and OpenCap: RMSD of each chain's joint angles against the dataset's motion-capture kinematics, per trial, engine and OpenSim coordinate (one per side), after time alignment (`mocap_time_offset_s`). |
+| `kinematics_vs_mocap.csv` | BioCV, I-MOVE-23 and OpenCap: RMSD of each chain's joint angles against the dataset's motion-capture kinematics, per trial, engine and OpenSim coordinate (one per side), in the frame shared with the reference, after one time offset per trial (`mocap_time_offset_s`); for the pelvis rotation, the constant heading between the walking direction and the laboratory axes is removed, once per trial and identically for both chains (`heading_removed_deg`). |
+| `joint_centre_positions.csv` | distance between the hip, knee and ankle centres of the two chains (OpenSim forward kinematics), per trial, engine, joint and side, in mm. `alignment` = 4dof (one yaw and translation per trial: our scale and vertical are kept, main result) or 7dof (similarity). `rmsd_ap_mm`, `rmsd_ml_mm`, `rmsd_vertical_mm`: along the instantaneous walking direction, across it, and vertical. COMFI is included, but its reference is less accurate than our calibration. |
 | `gait_spatiotemporal.csv` | stride length, walking speed and cadence from the chain run with the reference calibration, with HumanCalib and from motion capture, per trial and engine. |
 | `comfi_angles_vs_mocap.csv` | COMFI joint-angle RMSD against the dataset's motion-capture kinematics, reference calibration vs HumanCalib (Fig. 4b). |
 | `comfi_3d_vs_mocap.csv` | COMFI 3D error of triangulated keypoints against motion capture, reference calibration vs HumanCalib. |
@@ -38,6 +40,7 @@ degrees and lengths in millimetres unless stated. Engines: HumanCalib-M (MeTRAbs
 | `scale_rule_grid.csv` | scale error of the head-to-floor rule for 36 settings (head and floor percentiles, number of frames), the constant refitted each time on the 18 original BioCV trials; evaluated on the 59 out-of-sample trials of the first submission and on 79 trials (59 + 20 new). |
 | `rig_size_change_during_adjustment.csv` | change of the mean distance between cameras from the linear stage to the end of bundle adjustment, per HumanCalib-M calibration. |
 | `stature_sensitivity.csv` | scale error of the 97 HumanCalib-M calibrations when the stature given is off by -3 to +3 cm, or measured with shoes (+2.5 cm). |
+| `compute_time.csv` | seconds per stage for one BioCV and one I-MOVE-23 trial with each engine, alone on a laptop (Intel Core i9-13950HX, NVIDIA RTX 3500 Ada 12 GB, 64 GB RAM, Windows 11 with WSL2), one run each. The initialisation, person selection and bundle adjustment rounds are summed. |
 
 ## Simulated pathological gait (OpenCap trunk sway)
 
@@ -50,8 +53,21 @@ natural walks of the same participants (`gait` = trunk_sway or natural).
 | `trunk_sway_amplitude.csv` | lateral trunk lean (pelvis to C7, from motion capture) and walking speed, per trial. |
 | `trunk_sway_calibrations.csv` | one line per calibration and engine: geometric metrics, scale, vertical, reprojection, acceptance. |
 | `trunk_sway_kinematics.csv` | joint-angle RMSD between the chain run with the reference calibration and with HumanCalib (own frame), per trial, engine and degree of freedom. |
-| `trunk_sway_kinematics_vs_mocap.csv` | RMSD of each chain against motion capture, per trial, engine and coordinate. |
+| `trunk_sway_kinematics_vs_mocap.csv` | RMSD of each chain (own frame) against motion capture, per trial, engine and coordinate, aligned as in `kinematics_vs_mocap.csv`. |
 | `trunk_sway_gait_spatiotemporal.csv` | stride length, speed and cadence, per trial and engine. |
+
+## Corrections in 0.5.5
+
+- `kinematics_vs_mocap.csv` and `trunk_sway_kinematics_vs_mocap.csv`: up to 0.5.4, the time offset with
+  motion capture was searched within ±2 s only, on one knee. It was wrong for all 23 I-MOVE-23 trials, 8 of
+  26 BioCV trials and 11 of 18 OpenCap trials. It is now searched over the whole recording, on both knees
+  and hips, and equals the known start of the window within 0.02 s on BioCV and I-MOVE-23. Angle
+  differences are brought into [-180°, 180°), and pelvis orientations written in the other Euler solution
+  (I-MOVE-23 subjects 20 and 22-25) are rewritten in the usual one. Median RMSD to motion capture, reference chain:
+  BioCV 6.4 → 5.7°, I-MOVE-23 11.8 → 6.6°, OpenCap 4.4 → 4.5°. The two chains remain tied.
+- `kinematics_rmsd_per_trial_dof.csv`: angle differences brought into [-180°, 180°). Four rows change, all the
+  pelvis rotation of COMFI_4509_CircularWalking, where the inverse kinematics of both chains fails for about 0.2 s.
+  No result of the equivalence test changes.
 
 These files contain derived metrics only: no video, no 2D or 3D keypoints, no motion-capture
 markers and no element of the datasets' reference calibrations. The datasets themselves are

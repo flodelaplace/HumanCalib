@@ -80,9 +80,13 @@ for each of the 9 degrees of freedom (pelvis, hip, knee, ankle, subtalar):
 
 Changing the calibration therefore moves the reported angles by about half a
 degree to one degree, below the 2° margin usually accepted in clinical gait
-analysis, and roughly ten times less than the 4–12° that separates such a chain
+analysis, and roughly ten times less than the 4–7° that separates such a chain
 from optical motion capture on the same trials. Against motion capture, the two
-calibrations are tied (median RMSD within 0.02° on each dataset).
+calibrations are tied (median RMSD within 0.05° on each dataset).
+
+The hip, knee and ankle centres of the two chains, aligned in heading and position only, are 12 mm
+(BioCV), 20 mm (OpenCap) and 43 mm (I-MOVE-23) apart (median over trials of the mean distance). Most
+of it is scale: 2 to 6 mm remain after a similarity alignment.
 
 - No failed calibration out of 97.
 - Metric scale within 1.1 % (median, on the four datasets not used to set it).
@@ -120,6 +124,10 @@ The intrinsics must be right: a focal length 5 % off passes almost unchanged int
 principal point 30 px off brings the error to about 2°. Each centimetre of error in the stature
 given moves the scale by about 0.6 %.
 
+**Compute time.** On a laptop (Intel Core i9-13950HX, NVIDIA RTX 3500 Ada 12 GB), a 6.5 s trial with 9
+cameras at 200 Hz takes 26 min with MeTRAbs and 10 min with RTMPose + VideoPose3D; a 31 s trial with 10
+cameras at 50 Hz takes 40 min and 13 min. Pose estimation accounts for 70 to 82 % of it.
+
 The [preprint](https://hal.science/hal-05855397v1) is on HAL and the paper is under review; its per-trial results are in
 [paper/results/](https://github.com/flodelaplace/HumanCalib/tree/main/paper/results) (CC BY 4.0).
 The evaluation protocol is in
@@ -154,11 +162,11 @@ pip install "humancalib[gpu]"
 ### Check the install
 
 The demo videos are in the repository: download and unzip the
-[source archive](https://github.com/flodelaplace/HumanCalib/archive/refs/tags/v0.5.4.zip)
+[source archive](https://github.com/flodelaplace/HumanCalib/archive/refs/tags/v0.5.5.zip)
 (or `git clone` the repository), then
 
 ```bash
-humancalib run HumanCalib-0.5.4/demo HumanCalib-0.5.4/demo/Calib_scene.toml output/demo --height 1.78
+humancalib run HumanCalib-0.5.5/demo HumanCalib-0.5.5/demo/Calib_scene.toml output/demo --height 1.78
 ```
 
 It worked if the log shows `Compute device: GPU` and ends with an MRE summary

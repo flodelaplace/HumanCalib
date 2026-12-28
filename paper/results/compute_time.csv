@@ -1,0 +1,5 @@
+dataset,trial,engine,n_cameras,frames_per_camera,duration_s,pose_s,person_selection_s,initialisation_s,bundle_adjustment_s,vertical_and_scale_s,final_figure_s,other_s,total_s,ba_rounds,pose_images_per_s
+BioCV,P19_WALK_02,HumanCalib-M,9,1306,6.5,1265.3,60.6,79.7,60.3,6.1,52.4,36.0,1560.4,3,9.3
+BioCV,P19_WALK_02,HumanCalib-R,9,1306,6.5,421.7,57.4,23.3,40.7,6.2,45.0,11.8,606.1,3,27.9
+I-MOVE-23,subject5,HumanCalib-M,10,1551,31.0,1994.9,111.2,122.5,74.2,11.9,55.1,51.2,2420.9,3,7.8
+I-MOVE-23,subject5,HumanCalib-R,10,1551,31.0,568.2,101.3,30.8,34.5,12.1,42.6,15.1,804.6,3,27.3
