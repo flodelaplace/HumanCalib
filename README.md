@@ -82,7 +82,7 @@ Changing the calibration therefore moves the reported angles by about half a
 degree to one degree, below the 2° margin usually accepted in clinical gait
 analysis, and roughly ten times less than the 4–7° that separates such a chain
 from optical motion capture on the same trials. Against motion capture, the two
-calibrations are tied (median RMSD within 0.05° on each dataset).
+calibrations are tied (median RMSD within 0.1° on each dataset).
 
 The hip, knee and ankle centres of the two chains, aligned in heading and position only, are 12 mm
 (BioCV), 20 mm (OpenCap) and 43 mm (I-MOVE-23) apart (median over trials of the mean distance). Most

@@ -60,11 +60,15 @@ natural walks of the same participants (`gait` = trunk_sway or natural).
 
 - `kinematics_vs_mocap.csv` and `trunk_sway_kinematics_vs_mocap.csv`: up to 0.5.4, the time offset with
   motion capture was searched within ±2 s only, on one knee. It was wrong for all 23 I-MOVE-23 trials, 8 of
-  26 BioCV trials and 11 of 18 OpenCap trials. It is now searched over the whole recording, on both knees
-  and hips, and equals the known start of the window within 0.02 s on BioCV and I-MOVE-23. Angle
-  differences are brought into [-180°, 180°), and pelvis orientations written in the other Euler solution
-  (I-MOVE-23 subjects 20 and 22-25) are rewritten in the usual one. Median RMSD to motion capture, reference chain:
-  BioCV 6.4 → 5.7°, I-MOVE-23 11.8 → 6.6°, OpenCap 4.4 → 4.5°. The two chains remain tied.
+  26 BioCV trials, 11 of 18 OpenCap trials and 28 of 45 trials of the trunk-sway study. It now starts from
+  the known timing of each trial (first frame of the window; for OpenCap, the video frame at which motion capture starts) and is
+  refined by at most ±0.15 s on both knees and hips; the refinement never exceeds 0.03 s. Angle differences are
+  brought into [-180°, 180°), and pelvis orientations written in the other Euler solution (I-MOVE-23
+  subjects 20 and 22-25) are rewritten in the usual one. Median RMSD to motion capture, reference chain:
+  BioCV 6.4 → 5.8°, I-MOVE-23 11.8 → 6.6°, OpenCap 4.4 → 4.4°. The two chains remain tied.
+- `comfi_angles_vs_mocap.csv`: one time offset per trial (0 to 4 frames at 40 Hz) and one sign per angle,
+  instead of one of each per angle and trial. Median over participants: 7.5° with the dataset's calibration and 6.8°
+  with HumanCalib (was 8.0° and 7.1°); HumanCalib is still closer in 13 of 14 participants and on all 12 angles.
 - `kinematics_rmsd_per_trial_dof.csv`: angle differences brought into [-180°, 180°). Four rows change, all the
   pelvis rotation of COMFI_4509_CircularWalking, where the inverse kinematics of both chains fails for about 0.2 s.
   No result of the equivalence test changes.
