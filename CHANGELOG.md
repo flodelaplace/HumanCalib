@@ -13,7 +13,8 @@ No code change: calibrations and their accuracy are those of 0.5.4.
   The two calibrations remain tied: less than 0.1° apart with MeTRAbs, less than 0.2° with RTMPose.
   README: 4–7° instead of 4–12°.
 - `paper/results/comfi_angles_vs_mocap.csv`: one time offset per trial and one sign per angle, instead of
-  one of each per angle and trial. Median RMSD to motion capture over participants: 6.8° with HumanCalib
+  one of each per angle and trial. COMFI_4612_StraightWalking is dropped: its motion-capture angles are all
+  zero in the dataset. Median RMSD to motion capture over participants: 6.8° with HumanCalib
   against 7.5° with the dataset's calibration (was 7.1° against 8.0°), still better in 13 of 14 participants.
 - Joint-angle differences are brought into [-180°, 180°) before the RMSD. Between chains, 4 rows out of
   3 474 change in `kinematics_rmsd_per_trial_dof.csv`, all COMFI_4509_CircularWalking (pelvis rotation).

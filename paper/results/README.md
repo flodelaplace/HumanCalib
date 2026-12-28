@@ -69,6 +69,9 @@ natural walks of the same participants (`gait` = trunk_sway or natural).
 - `comfi_angles_vs_mocap.csv`: one time offset per trial (0 to 4 frames at 40 Hz) and one sign per angle,
   instead of one of each per angle and trial. Median over participants: 7.5° with the dataset's calibration and 6.8°
   with HumanCalib (was 8.0° and 7.1°); HumanCalib is still closer in 13 of 14 participants and on all 12 angles.
+  Signs: COMFI and OpenSim agree (flexion, internal rotation, dorsiflexion and inversion positive) except at the hip, where COMFI
+  counts abduction as positive and OpenSim adduction. COMFI_4612_StraightWalking is dropped (26 trials, 14
+  participants): its motion-capture angles are all zero in the dataset.
 - `kinematics_rmsd_per_trial_dof.csv`: angle differences brought into [-180°, 180°). Four rows change, all the
   pelvis rotation of COMFI_4509_CircularWalking, where the inverse kinematics of both chains fails for about 0.2 s.
   No result of the equivalence test changes.
