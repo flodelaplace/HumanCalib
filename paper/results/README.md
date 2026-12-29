@@ -25,6 +25,7 @@ degrees and lengths in millimetres unless stated. Engines: HumanCalib-M (MeTRAbs
 | `gait_spatiotemporal.csv` | stride length, walking speed and cadence from the chain run with the reference calibration, with HumanCalib and from motion capture, per trial and engine. |
 | `comfi_angles_vs_mocap.csv` | COMFI joint-angle RMSD against the dataset's motion-capture kinematics, reference calibration vs HumanCalib (Fig. 4b). |
 | `comfi_3d_vs_mocap.csv` | COMFI 3D error of triangulated keypoints against motion capture, reference calibration vs HumanCalib. |
+| `comfi_3d_vs_mocap_offset.csv` | same error (per-frame alignment, mm) with two pairings of video image k with motion-capture row k + offset: the known first row, used in `comfi_3d_vs_mocap.csv` (`published`), and the offset that best superposes the joint centres of the reference chain (`positions`). |
 | `comfi_3d_controls.csv` | same, with 2D detectors not used for the calibration, per-trial alignment and calibration from the other walk (Supplementary Table S5). |
 | `walking_coverage.csv` | duration, extent, area and length of the walk, and how much of it each camera sees, per trial. |
 | `scale_in_walking_volume.csv` | HumanCalib-M scale error measured on point pairs inside the walking volume, against the scale of the camera centres. |

@@ -22,6 +22,8 @@ No code change: calibrations and their accuracy are those of 0.5.4.
 **Added**
 - `paper/results/joint_centre_positions.csv`: distance between the hip, knee and ankle centres obtained
   with the reference calibration and with HumanCalib.
+- `paper/results/comfi_3d_vs_mocap_offset.csv`: COMFI 3D error with and without a time offset; HumanCalib is
+  closer to motion capture in all 28 trials either way.
 - `paper/results/compute_time.csv`: measured time of each stage, on one BioCV and one I-MOVE-23 trial.
 
 ## 0.5.4 — 2026-10-20
